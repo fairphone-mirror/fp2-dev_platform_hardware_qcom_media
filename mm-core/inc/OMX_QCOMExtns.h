@@ -1,5 +1,5 @@
 /*--------------------------------------------------------------------------
-Copyright (c) 2009-2015, The Linux Foundation. All rights reserved.
+Copyright (c) 2009-2016, The Linux Foundation. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are met:
@@ -153,13 +153,13 @@ typedef enum OMX_QCOMFramePackingFormat
   OMX_QCOM_FramePacking_Arbitrary,
 
   /*  2 - Multiple complete frames per buffer (integer number)
-   *  OMX IL 1.1.1 Figure 2-11: Case 2—Each Buffer Filled with
+   *  OMX IL 1.1.1 Figure 2-11: Case 2ï¿½Each Buffer Filled with
    *  Only Complete Frames of Data
    */
   OMX_QCOM_FramePacking_CompleteFrames,
 
   /*  3 - Only one complete frame per buffer, no partial frame
-   *  OMX IL 1.1.1 Figure 2-12: Case 3—Each Buffer Filled with
+   *  OMX IL 1.1.1 Figure 2-12: Case 3ï¿½Each Buffer Filled with
    *  Only One Frame of Compressed Data. Usually at least one
    *  complete unit of data will be delivered in a buffer for
    *  uncompressed data formats.
@@ -1230,6 +1230,8 @@ typedef struct QOMX_VIDEO_QUERY_DECODER_INSTANCES {
 } QOMX_VIDEO_QUERY_DECODER_INSTANCES;
 
 typedef struct QOMX_ENABLETYPE {
+    OMX_U32 nSize;
+    OMX_VERSIONTYPE nVersion;
     OMX_BOOL bEnable;
 } QOMX_ENABLETYPE;
 
