@@ -2157,6 +2157,7 @@ status_t DashPlayer::setParameter(int key, const Parcel &request)
     {
         size_t len = 0;
         const char16_t* str = request.readString16Inplace(&len);
+        const ssize_t resultStrLen = utf16_to_utf8_length(str, len) + 1;
         void * data = malloc(len + 1);
         if (data == NULL)
         {
@@ -2164,7 +2165,7 @@ status_t DashPlayer::setParameter(int key, const Parcel &request)
             return NO_MEMORY;
         }
 
-        utf16_to_utf8(str, len, (char*) data);
+        utf16_to_utf8(str, len, (char*) data,resultStrLen);
         err = mSource->setParameter(key, data, len);
         free(data);
     }else if(key == KEY_DASH_QOE_EVENT)
